@@ -127,9 +127,10 @@ row limits and cell limits are identical for every delimiter.
 ```python
 from mcp_hitl_guard import SafeJsonlView
 
-view = SafeJsonlView(
-    raw_jsonl_bytes.decode("utf-8"),
+view = SafeJsonlView.from_bytes(
+    raw_jsonl_bytes,
     allowed_fields=("sku", "description"),
+    max_bytes=5_000_000,
     max_lines=25_000,
     max_line_chars=16_384,
     max_depth=8,
